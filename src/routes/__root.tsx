@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -81,21 +82,35 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "ROZA | رزا" },
+      {
+        name: "description",
+        content:
+          "رزا؛ پوشاک زنانه و مردانه با نگاه به ست کامل. Women's and men's fashion, styled as complete outfits.",
+      },
+      { name: "author", content: "ROZA" },
+      { property: "og:title", content: "ROZA | رزا" },
+      {
+        property: "og:description",
+        content:
+          "رزا؛ پوشاک زنانه و مردانه با نگاه به ست کامل. Women's and men's fashion, styled as complete outfits.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      {
+        rel: "preload",
+        href: "/fonts/vazirmatn-arabic-wght-normal.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],
   }),
   shellComponent: RootShell,
@@ -105,8 +120,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  // One page, two languages: ?lang=en switches text and direction without another route.
+  const en = useRouterState({
+    select: (r) => (r.location.search as Record<string, unknown>)["lang"] === "en",
+  });
   return (
-    <html lang="en">
+    <html lang={en ? "en" : "fa"} dir={en ? "ltr" : "rtl"}>
       <head>
         <HeadContent />
       </head>

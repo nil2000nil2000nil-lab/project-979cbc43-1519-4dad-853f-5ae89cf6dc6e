@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All shop UI and data live in `src/roza/`; `src/routes/index.tsx` only composes sections, because the site must stay a single route.
+- Language and catalogue filters live in URL search params of `/`, so they are shareable without adding routes.
+- Products, outfits and try-on garments come only from `src/roza/catalog.ts`; image names derive from product id and colour index, so every view stays in step.
+- Motion is CSS plus the `Reveal` component; do not add an animation library, to keep the JavaScript budget under 250 KB gzipped.
+- Wrap each page section in its own `<Suspense>`, so hydration is split and phones stay responsive.
+- Fonts are self-hosted in `public/fonts`, because third-party font hosts may be slow or blocked in Iran.
